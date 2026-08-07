@@ -52,7 +52,7 @@ release supplies the three inputs listed in
 ## Project structure
 
 ```
-splusTabShift/
+splusTabShift-reproducibility/
 ├── Data loading & preprocessing
 │   ├── data_loader_dr6.py          # Load preprocessed DR6 quasar data
 │   └── preprocess_dr6.py           # Preprocess raw DR6 data
@@ -95,6 +95,17 @@ splusTabShift/
 ├── CITATION.cff
 └── requirements.txt
 ```
+
+Additional paper diagnostics are kept as explicit top-level entry points:
+
+- `check_grid_resolution_sensitivity.py` tests metric sensitivity to a coarser
+  retained redshift grid.
+- `compare_tabpfn_gbm_importance_dr6.py` compares TabPFN and GBM SHAP feature
+  rankings on the same held-out objects.
+- `plot_missing_bands_vs_zspec.py` visualizes missing-band patterns over
+  spectroscopic redshift.
+- `make_paper_extra_figs.py` rebuilds supplementary prediction, weighting, and
+  redshift-bin figures from generated caches.
 
 ## Features
 

@@ -88,7 +88,9 @@ qsoSplusShift/
 │
 ├── paper/
 │   ├── build_plots.py       # Rebuild publication figures
-│   └── build_tables.py      # Rebuild LaTeX result tables
+│   ├── build_tables.py      # Rebuild LaTeX result tables
+│   ├── make_rank_heatmap.py # Appendix metric-rank heatmap
+│   └── make_difficult_density_examples.py  # Difficult-case density panels
 ├── scripts/
 │   ├── check_repository.py # Guard against publishing data files
 │   └── generate_synthetic_data.py

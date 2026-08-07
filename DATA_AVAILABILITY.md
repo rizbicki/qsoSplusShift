@@ -94,6 +94,8 @@ python compute_tabpfn_shap_dr6.py --device cuda --n-explain 100 \
 python plot_partial_results.py
 python paper/build_plots.py
 python paper/build_tables.py
+python paper/make_rank_heatmap.py
+python paper/make_difficult_density_examples.py
 python plot_tabpfn_shap_summary.py \
   results/dr6/xai/tabpfn_shap/tabpfn25_shapiq_DR6-5000_rep0_random_n100.npz \
   --style waterfall --waterfall-row 0 --top-n 25

@@ -46,6 +46,28 @@ _N_TRAIN_VAL = 135207  # first 135207 unique IDs → training
 _N_TOTAL_UNIQUE = 150268
 
 
+def require_inputs():
+    """Fail early, and legibly, when the DR6 source catalogues are absent."""
+    missing = [
+        name
+        for name in (SPEC_FILE, PHOTO_FILE, IDS_UNIQUE_FILE)
+        if not Path(name).exists()
+    ]
+    if not missing:
+        return
+
+    listing = "".join(f"  - {name}\n" for name in missing)
+    raise SystemExit(
+        f"Missing required S-PLUS DR6 input file(s) in {Path.cwd()}:\n"
+        f"{listing}"
+        "These object-level catalogues are not distributed with this "
+        "repository and are not public until the S-PLUS DR6 release. See "
+        "DATA_AVAILABILITY.md for the expected filenames and layout.\n\n"
+        "To exercise the pipeline without them, run the synthetic smoke test:\n"
+        "  python scripts/generate_synthetic_data.py"
+    )
+
+
 def load_and_clean_spec(spec_path):
     """Load spectroscopic data and apply basic cleaning."""
     print(f"Loading spectroscopic data from {spec_path}...")
@@ -272,6 +294,8 @@ def subsample_photometric(photo, n_sample, seed=123):
 
 def main():
     """Main preprocessing pipeline."""
+
+    require_inputs()
 
     # Create output directory
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)

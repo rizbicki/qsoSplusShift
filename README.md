@@ -12,13 +12,15 @@ S-PLUS DR6 quasar photometric-redshift benchmark under covariate shift.
 
 > [!IMPORTANT]
 > **The underlying S-PLUS DR6 data are not yet public and are not included.**
-> They will become publicly available after the S-PLUS DR6 public release.
+> S-PLUS DR6 photometry will be made public at
+> [splus.cloud](https://www.splus.cloud) following the survey's data release
+> schedule.
 > Until then, the repository documents and tests the analysis implementation,
 > but it cannot regenerate the paper's numerical results. See
 > [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) for the required files and
 > expected layout.
 
-Planned repository URL: <https://github.com/rizbicki/qsoSplusShift>
+Repository: <https://github.com/rizbicki/qsoSplusShift>
 
 ## Overview
 
@@ -86,10 +88,14 @@ qsoSplusShift/
 │
 ├── paper/
 │   ├── build_plots.py       # Rebuild publication figures
-│   └── build_tables.py      # Rebuild LaTeX result tables
+│   ├── build_tables.py      # Rebuild LaTeX result tables
+│   ├── make_rank_heatmap.py # Appendix metric-rank heatmap
+│   └── make_difficult_density_examples.py  # Difficult-case density panels
 ├── scripts/
 │   ├── check_repository.py # Guard against publishing data files
 │   └── generate_synthetic_data.py
+├── .github/workflows/
+│   └── repository-checks.yml # CI: publication safety + source compilation
 ├── DATA_AVAILABILITY.md
 ├── CITATION.cff
 └── requirements.txt
@@ -330,9 +336,10 @@ for the explained sample and a local waterfall explanation for row 0. Use
 ## Data
 
 The files below are inputs to the released code, not files included while
-S-PLUS DR6 is unavailable. The official access URL, version, terms, and
-permanent identifier will be added to
-[DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) after the public release.
+S-PLUS DR6 is unavailable. S-PLUS DR6 photometry will be made public at
+[splus.cloud](https://www.splus.cloud) following the survey's data release
+schedule; the release version, terms, and permanent identifier will be added to
+[DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) after that release.
 
 Source files:
 - **Spectroscopic data:** `crossmatch_splus_concatenated_quasars_corrected.parquet` (150,602 objects, 316 columns)

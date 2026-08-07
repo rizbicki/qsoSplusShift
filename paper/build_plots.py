@@ -43,12 +43,65 @@ LEGEND_FONTSIZE = 10 * FONT_SCALE
 WEIGHT_KEY = 'ess_0p3'
 WEIGHT_TITLE = 'Importance-weighted {metric} ($\\alpha \\simeq 0.36$, ESS target $30\\%$)'
 
-with open(JSON_PATH) as f:
-    AGG = json.load(f)
-
 SAMPLE_SIZES = ['DR6-500', 'DR6-1000', 'DR6-5000', 'DR6-50000', 'DR6-121626']
 N_VALUES = [500, 1000, 5000, 50000, 121626]
 FULL_SAMPLE = SAMPLE_SIZES[-1]
+
+_FULL_BENCHMARK_HINT = (
+    "The publication figures require the complete benchmark on the real DR6\n"
+    "data; the synthetic smoke test cannot produce them. See "
+    "DATA_AVAILABILITY.md."
+)
+
+
+def _load_aggregate():
+    """Load the aggregate, failing legibly when it is absent or incomplete."""
+    if not JSON_PATH.exists():
+        raise SystemExit(
+            f"Aggregate not found: {JSON_PATH}\n"
+            "Run the benchmark and aggregation first:\n"
+            "  python run_experiment_dr6.py --sample-sizes 500,1000,5000,50000,full "
+            "--n-reps 5 --device cuda\n"
+            "  python plot_partial_results.py\n"
+            f"{_FULL_BENCHMARK_HINT}"
+        )
+
+    with open(JSON_PATH) as fh:
+        agg = json.load(fh)
+
+    missing_top = [key for key in ('noweights', 'weights') if key not in agg]
+    if missing_top:
+        raise SystemExit(
+            f"{JSON_PATH} is missing top-level key(s): {', '.join(missing_top)}.\n"
+            "Regenerate it with: python plot_partial_results.py"
+        )
+
+    missing_sizes = [key for key in SAMPLE_SIZES if key not in agg['noweights']]
+    if missing_sizes:
+        raise SystemExit(
+            f"{JSON_PATH} lacks the paper training size(s): "
+            f"{', '.join(missing_sizes)}\n"
+            f"(found: {', '.join(sorted(agg['noweights'])) or 'none'})\n"
+            "Run the full benchmark, then re-aggregate:\n"
+            "  python run_experiment_dr6.py --sample-sizes 500,1000,5000,50000,full "
+            "--n-reps 5 --device cuda\n"
+            "  python plot_partial_results.py\n"
+            f"{_FULL_BENCHMARK_HINT}"
+        )
+
+    if WEIGHT_KEY not in agg['weights']:
+        raise SystemExit(
+            f"{JSON_PATH} has no '{WEIGHT_KEY}' weighting scheme "
+            f"(found: {', '.join(sorted(agg['weights'])) or 'none'}).\n"
+            "Compute the ESS-target weights, then re-aggregate:\n"
+            "  python compute_weights_dr6.py --ess-target-frac 0.30 --device cuda\n"
+            "  python plot_partial_results.py"
+        )
+
+    return agg
+
+
+AGG = _load_aggregate()
 
 # Pretty labels
 PRETTY = {

@@ -1,0 +1,79 @@
+cff-version: 1.2.0
+message: >-
+  If you use this software, please cite the associated paper using the
+  preferred citation below.
+title: >-
+  splusTabShift: reproducibility code for probabilistic quasar
+  photometric-redshift estimation in S-PLUS
+type: software
+authors:
+  - given-names: Raquel R.
+    family-names: Valença
+    orcid: "https://orcid.org/0000-0001-8847-0047"
+  - given-names: Lilianne
+    family-names: Nakazono
+    orcid: "https://orcid.org/0000-0001-6480-1155"
+  - given-names: Rafael
+    family-names: Izbicki
+    orcid: "https://orcid.org/0000-0003-0379-9690"
+  - given-names: Marco Henrique
+    family-names: de Almeida Inácio
+    orcid: "https://orcid.org/0000-0002-6865-5404"
+  - given-names: Bruno
+    family-names: Marcondes e Resende
+    orcid: "https://orcid.org/0009-0008-0034-7983"
+  - given-names: Maycon Jorge
+    family-names: Deláqua da Silva
+    orcid: "https://orcid.org/0009-0006-7823-225X"
+  - given-names: Kiana Coimbra
+    family-names: Buin Lins
+    orcid: "https://orcid.org/0009-0007-2849-9025"
+  - given-names: Natanael M.
+    family-names: Cardoso
+    orcid: "https://orcid.org/0000-0002-2238-9665"
+  - given-names: Claudia
+    family-names: Mendes de Oliveira
+    orcid: "https://orcid.org/0000-0002-7736-4297"
+repository-code: "https://github.com/rizbicki/splusTabShift-reproducibility"
+url: "https://github.com/rizbicki/splusTabShift-reproducibility"
+license: Apache-2.0
+keywords:
+  - photometric redshift
+  - conditional density estimation
+  - tabular foundation models
+  - covariate shift
+  - S-PLUS
+preferred-citation:
+  type: article
+  title: >-
+    Tabular foundation models for the estimation of probabilistic quasar
+    photometric redshifts in S-PLUS
+  year: 2026
+  authors:
+    - given-names: Raquel R.
+      family-names: Valença
+      orcid: "https://orcid.org/0000-0001-8847-0047"
+    - given-names: Lilianne
+      family-names: Nakazono
+      orcid: "https://orcid.org/0000-0001-6480-1155"
+    - given-names: Rafael
+      family-names: Izbicki
+      orcid: "https://orcid.org/0000-0003-0379-9690"
+    - given-names: Marco Henrique
+      family-names: de Almeida Inácio
+      orcid: "https://orcid.org/0000-0002-6865-5404"
+    - given-names: Bruno
+      family-names: Marcondes e Resende
+      orcid: "https://orcid.org/0009-0008-0034-7983"
+    - given-names: Maycon Jorge
+      family-names: Deláqua da Silva
+      orcid: "https://orcid.org/0009-0006-7823-225X"
+    - given-names: Kiana Coimbra
+      family-names: Buin Lins
+      orcid: "https://orcid.org/0009-0007-2849-9025"
+    - given-names: Natanael M.
+      family-names: Cardoso
+      orcid: "https://orcid.org/0000-0002-2238-9665"
+    - given-names: Claudia
+      family-names: Mendes de Oliveira
+      orcid: "https://orcid.org/0000-0002-7736-4297"

@@ -1,0 +1,33 @@
+# Source catalogues and split identifiers (not public yet)
+crossmatch_splus_concatenated_quasars_corrected.parquet
+match_qso_all_rows_merged.csv
+ids_unique.csv
+dados_quasares_IDR4_morfologia.csv
+*.parquet
+
+# Processed object-level data
+data/dr6/*.csv
+
+# Generated models, per-object outputs, caches, figures, and tables
+results/
+paper/fig/
+paper/tex/_generated/
+*.npz
+*.npy
+*.pkl
+*.joblib
+*.pt
+
+# Environments and Python caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Logs, local configuration, and editor/OS files
+*.log
+.Rhistory
+.claude/
+.codex/
+.DS_Store
+README.local.md

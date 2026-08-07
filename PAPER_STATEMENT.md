@@ -8,7 +8,7 @@ Plain-text version:
 > release of DR6. The analysis code, environment specification, expected data
 > layout, and instructions for reproducing the preprocessing, model fits,
 > evaluation, figures, and tables are available at
-> https://github.com/rizbicki/splusTabShift-reproducibility. The repository will
+> https://github.com/rizbicki/qsoSplusShift. The repository will
 > be updated with the permanent data identifier when the release becomes
 > available.
 
@@ -23,12 +23,12 @@ available through the official S-PLUS data services following the public
 release of DR6. The analysis code, environment specification, expected data
 layout, and instructions for reproducing the preprocessing, model fits,
 evaluation, figures, and tables are available at
-\url{https://github.com/rizbicki/splusTabShift-reproducibility}. The repository
+\url{https://github.com/rizbicki/qsoSplusShift}. The repository
 will be updated with the permanent data identifier when the release becomes
 available.
 
-\software{splusTabShift reproducibility code
-  (\url{https://github.com/rizbicki/splusTabShift-reproducibility})}
+\software{qsoSplusShift
+  (\url{https://github.com/rizbicki/qsoSplusShift})}
 ```
 
 Replace or extend this statement if the journal requires a specific data

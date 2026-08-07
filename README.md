@@ -18,8 +18,7 @@ S-PLUS DR6 quasar photometric-redshift benchmark under covariate shift.
 > [DATA_AVAILABILITY.md](DATA_AVAILABILITY.md) for the required files and
 > expected layout.
 
-Planned repository URL:
-<https://github.com/rizbicki/splusTabShift-reproducibility>
+Planned repository URL: <https://github.com/rizbicki/qsoSplusShift>
 
 ## Overview
 
@@ -52,7 +51,7 @@ release supplies the three inputs listed in
 ## Project structure
 
 ```
-splusTabShift-reproducibility/
+qsoSplusShift/
 ├── Data loading & preprocessing
 │   ├── data_loader_dr6.py          # Load preprocessed DR6 quasar data
 │   └── preprocess_dr6.py           # Preprocess raw DR6 data

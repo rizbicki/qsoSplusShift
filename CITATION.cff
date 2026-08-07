@@ -3,7 +3,7 @@ message: >-
   If you use this software, please cite the associated paper using the
   preferred citation below.
 title: >-
-  splusTabShift: reproducibility code for probabilistic quasar
+  qsoSplusShift: reproducibility code for probabilistic quasar
   photometric-redshift estimation in S-PLUS
 type: software
 authors:
@@ -34,8 +34,8 @@ authors:
   - given-names: Claudia
     family-names: Mendes de Oliveira
     orcid: "https://orcid.org/0000-0002-7736-4297"
-repository-code: "https://github.com/rizbicki/splusTabShift-reproducibility"
-url: "https://github.com/rizbicki/splusTabShift-reproducibility"
+repository-code: "https://github.com/rizbicki/qsoSplusShift"
+url: "https://github.com/rizbicki/qsoSplusShift"
 license: Apache-2.0
 keywords:
   - photometric redshift

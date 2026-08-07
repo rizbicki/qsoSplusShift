@@ -47,7 +47,7 @@ not be committed before the data release permits it.
 ## Expected layout after release
 
 ```text
-splusTabShift-reproducibility/
+qsoSplusShift/
 ├── crossmatch_splus_concatenated_quasars_corrected.parquet
 ├── match_qso_all_rows_merged.csv
 ├── ids_unique.csv
